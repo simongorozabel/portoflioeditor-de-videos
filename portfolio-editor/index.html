@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Short-Form Editor & Strategist</title>
+  <meta name="description" content="Strategic short-form editing for coaches, creators and personal brands.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Custom CSS for specific sections -->
+  <style>
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-top: 80px;
+    }
+
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-content {
+      z-index: 2;
+    }
+
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-visual img {
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(168, 85, 247, 0.2);
+    }
+
+    .floating-stats {
+      position: absolute;
+      background: rgba(20, 20, 25, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .stat-1 {
+      top: 10%;
+      left: -10%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .stat-2 {
+      bottom: 10%;
+      right: -10%;
+      animation: float 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* Results Bar */
+    .results-bar {
+      background: var(--card-bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 3rem 0;
+    }
+
+    .results-grid {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .result-item {
+      text-align: center;
+    }
+
+    .result-number {
+      font-size: 3rem;
+      font-weight: 700;
+      font-family: var(--font-heading);
+      background: linear-gradient(135deg, #fff, var(--accent-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .result-label {
+      color: var(--text-secondary);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+    }
+
+    /* Portfolio Netflix Grid */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .video-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 9/16;
+      cursor: pointer;
+    }
+
+    .video-card img,
+    .video-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 11, 15, 0.9) 0%, rgba(11, 11, 15, 0) 50%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      opacity: 1;
+      transition: var(--transition);
+    }
+
+    .video-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .video-card:hover {
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+
+    .video-tag {
+      background: var(--accent-color);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      width: fit-content;
+    }
+
+    .video-views {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    /* Client Types */
+    .client-types-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .client-card {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .client-icon {
+      font-size: 2.5rem;
+      color: var(--accent-color);
+      margin-bottom: 1rem;
+    }
+
+    /* Growth Method */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 4rem;
+      position: relative;
+    }
+
+    .method-step {
+      position: relative;
+      /* Remove overflow hidden specifically for these cards so numbers hover on top */
+    }
+
+    .method-card {
+      height: 100%;
+    }
+
+    .step-number {
+      font-size: 4rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.05);
+      position: absolute;
+      top: -30px;
+      left: 10px;
+      z-index: 2;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .step-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-content h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    /* Services Hover Flip - Simplified for reliability */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      padding: 2.5rem 2rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .service-card p {
+      color: var(--text-secondary);
+    }
+
+    /* Pricing Plans */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .pricing-card {
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .pricing-card.premium {
+      border-color: var(--accent-color);
+      transform: scale(1.05);
+      box-shadow: 0 10px 40px rgba(168, 85, 247, 0.15);
+    }
+
+    .pricing-card.premium:hover {
+      transform: scale(1.05) translateY(-5px);
+    }
+
+    .price {
+      font-size: 3rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      margin: 1.5rem 0;
+    }
+
+    .price span {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .features {
+      text-align: left;
+      margin: 2rem 0;
+    }
+
+    .features li {
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .features li::before {
+      content: '✓';
+      color: var(--accent-color);
+      font-weight: bold;
+    }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      padding: 2rem;
+    }
+
+    .testimonial-quote {
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    .author-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #333;
+    }
+
+    @media (max-width: 991px) {
+      .hero .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        margin-top: 40px;
+      }
+
+      .hero-cta {
+        justify-content: center;
+      }
+
+      .floating-stats {
+        display: none;
+      }
+
+      .pricing-card.premium {
+        transform: scale(1);
+      }
+
+      .pricing-card.premium:hover {
+        transform: translateY(-5px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <div data-component="navbar"></div>
+
+  <!-- 1. Hero Section -->
+  <section class="hero relative overflow-hidden">
+    <div class="glow-bg"></div>
+    <div class="container">
+      <div class="hero-content reveal">
+        <h1 class="heading-xl mb-1">Short-Form Content That Builds <span class="text-accent">Authority</span></h1>
+        <p class="text-lead mb-2">Strategic editing for coaches, creators and personal brands.<br>Shorts optimized for
+          retention, reach and growth.</p>
+        <div class="hero-cta">
+          <a href="#portfolio" class="btn btn-primary">View Portfolio</a>
+          <a href="contact.html" class="btn btn-outline">Work With Me</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal relative">
+        <!-- Placeholder for hero visual -->
+        <img src="/assets/hero/hero_visual.png" alt="Video Editor Setup" width="600" height="600">
+
+        <div class="floating-stats stat-1">
+          <div style="font-size: 2rem;">🚀</div>
+          <div>
+            <div style="font-weight: 700; font-size: 1.2rem;">+300%</div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">Avg. Retention</div>
+          </div>
+        </div>
+
+        <div class="floating-stats stat-2">
+          <div style="font-size: 2rem;">👀</div>
+          <div>
+            <div style="font-weight: 700; font-size: 1.2rem;">10M+</div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">Views Generated</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Results / Metrics -->
+  <section class="results-bar">
+    <div class="container results-grid reveal">
+      <div class="result-item">
+        <div class="result-number"><span class="counter-value" data-target="10" data-suffix="M+">0</span></div>
+        <div class="result-label">Views Edited</div>
+      </div>
+      <div class="result-item">
+        <div class="result-number"><span class="counter-value" data-target="1000" data-suffix="+">0</span></div>
+        <div class="result-label">Shorts Produced</div>
+      </div>
+      <div class="result-item">
+        <div class="result-number"><span class="counter-value" data-target="3">0</span></div>
+        <div class="result-label">Countries Clients</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Featured Portfolio -->
+  <section id="portfolio" class="section">
+    <div class="container">
+      <div class="text-center mb-3 reveal">
+        <h2 class="heading-lg">Featured <span class="text-accent">Work</span></h2>
+        <p class="text-lead">High-retention shorts engineered for the algorithm.</p>
+      </div>
+
+      <div class="portfolio-grid reveal">
+        <!-- Video Item 1 (50 Leads) -->
+        <div class="video-card" id="home-video1"
+          onclick="loadInstagramVideo('home-video1', 'https://www.instagram.com/reel/DUxqI9kDBm4/embed')"
+          style="cursor: pointer;">
+          <img src="/assets/portfolio/short8.png" alt="Ad Cimientos">
+          <div class="video-overlay">
+            <span class="video-tag" style="background: #25d366;">+50 Leads</span>
+            <div class="video-views">48.8K Views</div>
+          </div>
+        </div>
+
+        <!-- Video Item 2 (20 Leads) -->
+        <div class="video-card" id="home-video2"
+          onclick="loadInstagramVideo('home-video2', 'https://www.instagram.com/reel/DU0MrQgjPy3/embed')"
+          style="cursor: pointer;">
+          <img src="/assets/portfolio/short7.png" alt="Ad Cimientos">
+          <div class="video-overlay">
+            <span class="video-tag" style="background: #25d366;">+20 Leads</span>
+            <div class="video-views">35.7K Views</div>
+          </div>
+        </div>
+
+        <!-- Video Item 3 (20 Leads) -->
+        <div class="video-card" id="home-video3"
+          onclick="loadInstagramVideo('home-video3', 'https://www.instagram.com/reel/DVI0tvIjMCz/embed')"
+          style="cursor: pointer;">
+          <img src="/assets/portfolio/short6.png" alt="Ad Cimientos">
+          <div class="video-overlay">
+            <span class="video-tag" style="background: #25d366;">+20 Leads</span>
+            <div class="video-views">33.5K Views</div>
+          </div>
+        </div>
+
+        <!-- Video Item 4 (1.8M Views) -->
+        <div class="video-card" id="home-video4"
+          onclick="loadInstagramVideo('home-video4', 'https://www.instagram.com/p/DUGCfM6CCAR/embed')"
+          style="cursor: pointer;">
+          <img src="/assets/portfolio/short2.png" alt="Dynamic Highlight">
+          <div class="video-overlay">
+            <span class="video-tag">B-roll Style</span>
+            <div class="video-views">1.8M Views</div>
+          </div>
+        </div>
+
+        <!-- Video Item 5 (903K Views) -->
+        <div class="video-card" id="home-video5"
+          onclick="loadInstagramVideo('home-video5', 'https://www.instagram.com/p/DQAOINqDZJg/embed')"
+          style="cursor: pointer;">
+          <img src="/assets/portfolio/short1.png" alt="Emotional Reel">
+          <div class="video-overlay">
+            <span class="video-tag">B-roll Style</span>
+            <div class="video-views">903K Views</div>
+          </div>
+        </div>
+
+        <!-- Video Item 6 (156K Views) -->
+        <div class="video-card" id="home-video6"
+          onclick="loadInstagramVideo('home-video6', 'https://www.instagram.com/p/DSPaoI6iB-L/embed')"
+          style="cursor: pointer;">
+          <img src="/assets/portfolio/short4.png" alt="Viral Storytelling">
+          <div class="video-overlay">
+            <span class="video-tag">Reaction Storytelling</span>
+            <div class="video-views">156K Views</div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-3 reveal">
+        <a href="portfolio.html" class="btn btn-outline">View Full Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Client Types -->
+  <section class="section" style="background: var(--card-bg);">
+    <div class="container">
+      <div class="text-center mb-3 reveal">
+        <h2 class="heading-md">Who I Help Build <span class="text-accent">Authority</span></h2>
+      </div>
+      <div class="client-types-grid reveal">
+        <div class="glass-card client-card">
+          <div class="client-icon">🎯</div>
+          <h3>Coaches</h3>
+        </div>
+        <div class="glass-card client-card">
+          <div class="client-icon">💡</div>
+          <h3>Consultants</h3>
+        </div>
+        <div class="glass-card client-card">
+          <div class="client-icon">📚</div>
+          <h3>Online Educators</h3>
+        </div>
+        <div class="glass-card client-card">
+          <div class="client-icon">🎙️</div>
+          <h3>Podcasters</h3>
+        </div>
+        <div class="glass-card client-card">
+          <div class="client-icon">🌟</div>
+          <h3>Personal Brands</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Growth Method -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center mb-3 reveal">
+        <h2 class="heading-lg">My Short-Form <span class="text-accent">Growth System</span></h2>
+        <p class="text-lead">Editing is just 50% of the job. Strategy is the rest.</p>
+      </div>
+
+      <div class="method-grid reveal">
+        <div class="method-step">
+          <div class="step-number">01</div>
+          <div class="glass-card method-card">
+            <div class="step-content">
+              <div class="client-icon" style="font-size: 2rem; margin-bottom: 0.5rem;">🎣</div>
+              <h3>Hook Engineering</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">Crafting the first 3 seconds to stop the
+                scroll
+                and hook the viewer instantly.</p>
+            </div>
+          </div>
+        </div>
+        <div class="method-step">
+          <div class="step-number">02</div>
+          <div class="glass-card method-card">
+            <div class="step-content">
+              <div class="client-icon" style="font-size: 2rem; margin-bottom: 0.5rem;">✂️</div>
+              <h3>Retention Editing</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">Dynamic pacing, pattern interrupts, and visual
+                hooks to keep drop-off rates low.</p>
+            </div>
+          </div>
+        </div>
+        <div class="method-step">
+          <div class="step-number">03</div>
+          <div class="glass-card method-card">
+            <div class="step-content">
+              <div class="client-icon" style="font-size: 2rem; margin-bottom: 0.5rem;">📦</div>
+              <h3>Narrative Compression</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">Distilling complex, long-form ideas into
+                punchy,
+                easy-to-digest 60s formats.</p>
+            </div>
+          </div>
+        </div>
+        <div class="method-step">
+          <div class="step-number">04</div>
+          <div class="glass-card method-card">
+            <div class="step-content">
+              <div class="client-icon" style="font-size: 2rem; margin-bottom: 0.5rem;">👑</div>
+              <h3>Authority Framing</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">Polihed graphics, sound design, and color
+                grading that screams "premium".</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Services -->
+  <section class="section" style="background: var(--card-bg);">
+    <div class="container">
+      <div class="text-center mb-3 reveal">
+        <h2 class="heading-lg">How We Can <span class="text-accent">Work Together</span></h2>
+      </div>
+
+      <div class="services-grid reveal">
+        <div class="glass-card service-card">
+          <div class="client-icon">📱</div>
+          <h3>Short-Form Editing</h3>
+          <p>End-to-end editing for Reels, Shorts, and TikToks. B-roll, captions, sound design, and motion graphics
+            included.</p>
+        </div>
+        <div class="glass-card service-card">
+          <div class="client-icon">♻️</div>
+          <h3>Content Repurposing</h3>
+          <p>Turning your YouTube videos, podcasts, or webinars into high-performing short-form assets.</p>
+        </div>
+        <div class="glass-card service-card">
+          <div class="client-icon">🧲</div>
+          <h3>Hook Optimization</h3>
+          <p>Scripting and consulting just for the most critical part of your video: the intro hook.</p>
+        </div>
+        <div class="glass-card service-card">
+          <div class="client-icon">🎬</div>
+          <h3>Story-Driven Shorts</h3>
+          <p>Mini-documentary style shorts for highly engaging, emotional brand storytelling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Monthly Plans (Pricing) -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center mb-3 reveal">
+        <h2 class="heading-lg">Monthly <span class="text-accent">Retainers</span></h2>
+        <p class="text-lead">Predictable output. Premium quality.</p>
+      </div>
+
+      <div class="pricing-grid reveal">
+        <div class="glass-card pricing-card">
+          <h3>Starter</h3>
+          <p class="text-secondary">For creators testing the waters</p>
+          <div class="price">$900<span>/mo</span></div>
+          <ul class="features">
+            <li>30 shorts / month</li>
+            <li>Advanced captions</li>
+            <li>Basic motion graphics</li>
+            <li>48h turnaround</li>
+          </ul>
+          <a href="contact.html?plan=starter" class="btn btn-outline" style="width: 100%;">Book a Call</a>
+        </div>
+
+        <div class="glass-card pricing-card premium">
+          <div
+            style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: var(--accent-color); padding: 4px 12px; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; font-size: 0.8rem; font-weight: bold;">
+            MOST POPULAR</div>
+          <h3>Growth</h3>
+          <p class="text-secondary">For serious content scaling</p>
+          <div class="price text-accent" style="color:#A855F7;">$1500<span>/mo</span></div>
+          <ul class="features">
+            <li>60 shorts / month</li>
+            <li>Premium motion graphics</li>
+            <li>Content repositioning strategy</li>
+            <li>Trend research</li>
+            <li>24h turnaround</li>
+          </ul>
+          <a href="contact.html?plan=growth" class="btn btn-primary" style="width: 100%;">Book a Call</a>
+        </div>
+
+        <div class="glass-card pricing-card">
+          <h3>Authority</h3>
+          <p class="text-secondary">Complete content dominance</p>
+          <div class="price">$2400<span>/mo</span></div>
+          <ul class="features">
+            <li>90 shorts / month</li>
+            <li>3 platform management</li>
+            <li>Custom branding templates</li>
+            <li>Weekly strategy calls</li>
+            <li>Priority VIP support</li>
+          </ul>
+          <a href="contact.html?plan=authority" class="btn btn-outline" style="width: 100%;">Book a Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. About Editor -->
+  <section class="section" style="background: var(--card-bg);">
+    <div class="container">
+      <div class="glass-card reveal"
+        style="display: flex; flex-wrap: wrap; gap: 3rem; align-items: center; padding: 4rem;">
+        <div style="flex: 1; min-width: 300px;">
+          <!-- Placeholder avatar -->
+          <img src="/assets/profile.png" alt="Editor Photo"
+            style="border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+        <div style="flex: 1.5; min-width: 300px;">
+          <h2 class="heading-md mb-1">Meet The <span class="text-accent">Strategist</span></h2>
+          <p class="text-lead mb-1">Short-form editor and content strategist specialized in educational creators and
+            personal brands.</p>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">My work focuses on retention psychology,
+            narrative editing and growth-driven content. I don't just cut out dead space; I craft visual experiences
+            that force the algorithm to push your content further.</p>
+          <a href="about.html" class="btn btn-outline">Read My Story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Testimonials -->
+  <section class="section">
+    <div class="container text-center reveal">
+      <h2 class="heading-md mb-3">What <span class="text-accent">Clients</span> Say</h2>
+
+      <div class="testimonial-grid text-left">
+        <div class="glass-card testimonial-card">
+          <p class="testimonial-quote">"Since working with him, our views have tripled and our retention rate is
+            consistently above 70%. The difference is night and day."</p>
+          <div class="author-info">
+            <div class="author-avatar"><img src="https://placehold.co/50" style="border-radius: 50%" alt="Avatar"></div>
+            <div>
+              <div style="font-weight: bold; color: #fff;">Alex M.</div>
+              <div style="font-size: 0.85rem; color: var(--text-secondary);">Business Coach</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card testimonial-card">
+          <p class="testimonial-quote">"Finally an editor who understands marketing. He doesn't just edit, he constructs
+            the narrative to maximize conversion."</p>
+          <div class="author-info">
+            <div class="author-avatar"><img src="https://placehold.co/50" style="border-radius: 50%" alt="Avatar"></div>
+            <div>
+              <div style="font-weight: bold; color: #fff;">Sarah T.</div>
+              <div style="font-size: 0.85rem; color: var(--text-secondary);">Course Creator</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card testimonial-card">
+          <p class="testimonial-quote">"He took my 1-hour podcast episodes and turned them into viral hooks that brought
+            10k new followers in a month."</p>
+          <div class="author-info">
+            <div class="author-avatar"><img src="https://placehold.co/50" style="border-radius: 50%" alt="Avatar"></div>
+            <div>
+              <div style="font-weight: bold; color: #fff;">David R.</div>
+              <div style="font-size: 0.85rem; color: var(--text-secondary);">Tech Podcaster</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. CTA Section Component -->
+  <div data-component="cta"></div>
+
+  <!-- Footer Component -->
+  <div data-component="footer"></div>
+
+  <!-- Scripts -->
+  <script src="js/counters.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Premium Editing</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    .page-header {
+      padding: 150px 0 80px;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.1), transparent 50%);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 3rem;
+    }
+
+    .portfolio-item {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: var(--transition);
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 40px rgba(168, 85, 247, 0.15);
+      border-color: rgba(168, 85, 247, 0.3);
+    }
+
+    .video-container {
+      aspect-ratio: 9/16;
+      background: #000;
+      position: relative;
+    }
+
+    .video-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.8;
+      transition: var(--transition);
+    }
+
+    .portfolio-item:hover .video-container img {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(168, 85, 247, 0.8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      backdrop-filter: blur(5px);
+    }
+
+    .portfolio-details {
+      padding: 2rem;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: var(--text-secondary);
+    }
+
+    .metric {
+      color: var(--accent-color);
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <div data-component="navbar"></div>
+
+  <section class="page-header">
+    <div class="container reveal">
+      <h1 class="heading-lg mb-1">Featured <span class="text-accent">Projects</span></h1>
+      <p class="text-lead" style="max-width: 600px; margin: 0 auto;">Deep dive into high-performing short-form content.
+        Real results, detailed breakdowns.</p>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container">
+      <div class="portfolio-grid reveal">
+
+        <!-- Project 1 (Leads: 50) -->
+        <div class="portfolio-item">
+          <div class="video-container" id="video1"
+            onclick="loadInstagramVideo('video1', 'https://www.instagram.com/reel/DUxqI9kDBm4/embed')"
+            style="cursor: pointer;">
+            <img src="/assets/portfolio/short8.png" alt="Video thumbnail">
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="portfolio-details">
+            <h3 class="mb-1">"Cimientos" Launch</h3>
+            <div class="detail-row"><span class="tag">Client</span> <span style="color:#fff;">Adri Kastel</span></div>
+            <div class="detail-row"><span class="tag">Result</span> <span class="metric" style="color:#25d366;">+50
+                Leads</span></div>
+            <div class="detail-row"><span class="tag">Views</span> <span style="color:#fff;">48.8K</span></div>
+            <p class="mt-3 text-secondary" style="font-size: 0.9rem;">Direct conversion-focused ad. Persuasive hook
+              structure and clear call to action for massive lead generation.</p>
+          </div>
+        </div>
+
+        <!-- Project 2 (Leads: 20, Views: 35.7K) -->
+        <div class="portfolio-item">
+          <div class="video-container" id="video2"
+            onclick="loadInstagramVideo('video2', 'https://www.instagram.com/reel/DU0MrQgjPy3/embed')"
+            style="cursor: pointer;">
+            <img src="/assets/portfolio/short7.png" alt="Video thumbnail">
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="portfolio-details">
+            <h3 class="mb-1">"Cimientos" Launch</h3>
+            <div class="detail-row"><span class="tag">Client</span> <span style="color:#fff;">Adri Kastel</span></div>
+            <div class="detail-row"><span class="tag">Result</span> <span class="metric" style="color:#25d366;">+20
+                Leads</span></div>
+            <div class="detail-row"><span class="tag">Views</span> <span style="color:#fff;">35.7K</span></div>
+            <p class="mt-3 text-secondary" style="font-size: 0.9rem;">Advertising creative optimized for retention and
+              conversion in a course launch campaign.</p>
+          </div>
+        </div>
+
+        <!-- Project 3 (Leads: 20, Views: 33.5K) -->
+        <div class="portfolio-item">
+          <div class="video-container" id="video3"
+            onclick="loadInstagramVideo('video3', 'https://www.instagram.com/reel/DVI0tvIjMCz/embed')"
+            style="cursor: pointer;">
+            <img src="/assets/portfolio/short6.png" alt="Video thumbnail">
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="portfolio-details">
+            <h3 class="mb-1">"Cimientos" Launch</h3>
+            <div class="detail-row"><span class="tag">Client</span> <span style="color:#fff;">Adri Kastel</span></div>
+            <div class="detail-row"><span class="tag">Result</span> <span class="metric" style="color:#25d366;">+20
+                Leads</span></div>
+            <div class="detail-row"><span class="tag">Views</span> <span style="color:#fff;">33.5K</span></div>
+            <p class="mt-3 text-secondary" style="font-size: 0.9rem;">Video ad designed to maximize CTR and generate
+              qualified registrations for the client's personal brand.</p>
+          </div>
+        </div>
+
+        <!-- Project 4 (Leads: 15) -->
+        <div class="portfolio-item">
+          <div class="video-container" id="video4"
+            onclick="loadInstagramVideo('video4', 'https://www.instagram.com/reel/DU70rmLDAWU/embed')"
+            style="cursor: pointer;">
+            <img src="/assets/portfolio/short5.png" alt="Video thumbnail">
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="portfolio-details">
+            <h3 class="mb-1">"Cimientos" Launch</h3>
+            <div class="detail-row"><span class="tag">Client</span> <span style="color:#fff;">Adri Kastel</span></div>
+            <div class="detail-row"><span class="tag">Result</span> <span class="metric" style="color:#25d366;">+15
+                Leads</span></div>
+            <div class="detail-row"><span class="tag">Views</span> <span style="color:#fff;">32.7K</span></div>
+            <p class="mt-3 text-secondary" style="font-size: 0.9rem;">Promotional content strategy supported by dynamic
+              editing and storytelling to drive traffic to the landing page.</p>
+          </div>
+        </div>
+
+        <!-- Project 5 (Views: 1.8M) -->
+        <div class="portfolio-item">
+          <div class="video-container" id="video5"
+            onclick="loadInstagramVideo('video5', 'https://www.instagram.com/p/DUGCfM6CCAR/embed')"
+            style="cursor: pointer;">
+            <img src="/assets/portfolio/short2.png" alt="Video thumbnail">
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="portfolio-details">
+            <h3 class="mb-1">Dynamic Highlight</h3>
+            <div class="detail-row"><span class="tag">Client</span> <span style="color:#fff;">Alfonso Palacios</span>
+            </div>
+            <div class="detail-row"><span class="tag">Result</span> <span class="metric">1.8M Views</span></div>
+            <div class="detail-row"><span class="tag">Style</span> <span style="color:#fff;">B-roll</span></div>
+            <p class="mt-3 text-secondary" style="font-size: 0.9rem;">B-roll editing carefully designed to frame
+              emotions of gratitude within the audience, creating a highly viral impression through strategic visual
+              pacing and emotional storytelling.</p>
+          </div>
+        </div>
+
+        <!-- Project 6 (Views: 903K) -->
+        <div class="portfolio-item">
+          <div class="video-container" id="video6"
+            onclick="loadInstagramVideo('video6', 'https://www.instagram.com/p/DQAOINqDZJg/embed')"
+            style="cursor: pointer;">
+            <img src="/assets/portfolio/short1.png" alt="Video thumbnail">
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="portfolio-details">
+            <h3 class="mb-1">Emotional Reel</h3>
+            <div class="detail-row"><span class="tag">Client</span> <span style="color:#fff;">Simón Gorozabel</span>
+            </div>
+            <div class="detail-row"><span class="tag">Result</span> <span class="metric">903K views</span></div>
+            <div class="detail-row"><span class="tag">Style</span> <span style="color:#fff;">B-roll</span></div>
+            <p class="mt-3 text-secondary" style="font-size: 0.9rem;">Clean and simple editing approach based on a
+              proven, high-performing concept. Adapted to the personal brand by intentionally selecting B-roll that
+              perfectly matches the core message.</p>
+          </div>
+        </div>
+
+        <!-- Project 7 (Views: 156K) -->
+        <div class="portfolio-item">
+          <div class="video-container" id="video7"
+            onclick="loadInstagramVideo('video7', 'https://www.instagram.com/p/DSPaoI6iB-L/embed')"
+            style="cursor: pointer;">
+            <img src="/assets/portfolio/short4.png" alt="Video thumbnail">
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="portfolio-details">
+            <h3 class="mb-1">Viral Storytelling</h3>
+            <div class="detail-row"><span class="tag">Client</span> <span style="color:#fff;">Alfonso Palacios</span>
+            </div>
+            <div class="detail-row"><span class="tag">Result</span> <span class="metric">156K Views</span></div>
+            <div class="detail-row"><span class="tag">Style</span> <span style="color:#fff;">Reaction</span></div>
+            <p class="mt-3 text-secondary" style="font-size: 0.9rem;">Using a viral video reaction as a strong initial
+              hook to capture attention and deliver a powerful, reflective message based on the client's own experience.
+            </p>
+          </div>
+        </div>
+
+        <!-- Project 8 (Views: 130K) -->
+        <div class="portfolio-item">
+          <div class="video-container" id="video8"
+            onclick="loadInstagramVideo('video8', 'https://www.instagram.com/p/DVTAh3xCIet/embed')"
+            style="cursor: pointer;">
+            <img src="/assets/portfolio/short3.png" alt="Video thumbnail">
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="portfolio-details">
+            <h3 class="mb-1">Educational Breakdown</h3>
+            <div class="detail-row"><span class="tag">Client</span> <span style="color:#fff;">Alfonso Palacios</span>
+            </div>
+            <div class="detail-row"><span class="tag">Result</span> <span class="metric">130K Views</span></div>
+            <div class="detail-row"><span class="tag">Style</span> <span style="color:#fff;">Clipping</span></div>
+            <p class="mt-3 text-secondary" style="font-size: 0.9rem;">Story-driven reel utilizing premium B-roll,
+              advanced color grading, and carefully synchronized sound design for an immersive experience.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div data-component="cta"></div>
+  <div data-component="footer"></div>
+
+  <script src="js/animations.js"></script>
+</body>
+
+</html>

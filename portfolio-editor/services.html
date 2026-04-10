@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - Premium Editing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .page-header {
+      padding: 150px 0 80px;
+      text-align: center;
+    }
+    .service-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 6rem;
+    }
+    .service-detail:nth-child(even) {
+      direction: rtl;
+    }
+    .service-detail:nth-child(even) > * {
+      direction: ltr;
+    }
+    .service-img {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    @media (max-width: 900px) {
+      .service-detail { grid-template-columns: 1fr; gap: 2rem; direction: ltr !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div data-component="navbar"></div>
+
+  <section class="page-header relative">
+    <div class="glow-bg" style="top:0; left:50%; transform:translateX(-50%);"></div>
+    <div class="container reveal">
+      <h1 class="heading-lg mb-1">Premium <span class="text-accent">Services</span></h1>
+      <p class="text-lead">Everything you need to dominate the short-form landscape.</p>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container">
+      
+      <!-- Service 1 -->
+      <div class="service-detail reveal">
+        <div class="service-text">
+          <div class="client-icon">⚡</div>
+          <h2 class="heading-md mb-1">High-Retention Editing</h2>
+          <p class="text-secondary mb-2">My core service. I take your raw A-roll and transform it into a highly engaging piece of content. We focus on the psychology of retention.</p>
+          <ul class="features mb-2">
+            <li>Dynamic auto-zooms & reframing</li>
+            <li>Premium B-roll sourcing</li>
+            <li>Custom animated captions</li>
+            <li>Immersive sound design</li>
+          </ul>
+        </div>
+        <div class="service-img">
+          <img src="https://placehold.co/600x400/141419/A855F7?text=Editing+Workflow" alt="Editing Workflow">
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-detail reveal">
+        <div class="service-text">
+          <div class="client-icon">♻️</div>
+          <h2 class="heading-md mb-1">Content Repurposing</h2>
+          <p class="text-secondary mb-2">Stop creating from scratch. I extract the absolute best gold nuggets from your long-form YouTube videos, podcasts, and livestreams.</p>
+          <ul class="features mb-2">
+            <li>AI-assisted timestamping</li>
+            <li>Contextual B-roll integration</li>
+            <li>Multi-platform formatting</li>
+            <li>Volume-based output</li>
+          </ul>
+        </div>
+        <div class="service-img">
+          <img src="https://placehold.co/600x400/141419/A855F7?text=Repurposing" alt="Repurposing">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div data-component="cta"></div>
+  <div data-component="footer"></div>
+
+  <script src="js/animations.js"></script>
+</body>
+</html>

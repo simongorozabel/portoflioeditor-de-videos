@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Premium Editing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      padding: 150px 0 100px;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: #fff;
+      font-family: var(--font-body);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+    }
+
+    select.form-control {
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat;
+      background-position: right 15px top 50%;
+      background-size: 12px auto;
+    }
+
+    select.form-control option {
+      background-color: var(--card-bg, #141419);
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div data-component="navbar"></div>
+
+  <section class="section">
+    <div class="container contact-wrapper reveal">
+      <div>
+        <h1 class="heading-lg mb-1">Let's <span class="text-accent">Scale</span> It.</h1>
+        <p class="text-lead mb-3">Fill out the form below. If we're a good fit, I'll reach out to schedule a strategy
+          call within 24 hours.</p>
+
+        <div class="glass-card mb-2" style="padding: 1.5rem;">
+          <h3 class="mb-1" style="font-size: 1.1rem; color: var(--text-secondary);">Direct Contact</h3>
+          <p>+593 968 032 994</p>
+          <p>Portoviejo, Manabí, Ecuador (Remote Global)</p>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <form id="contactForm">
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" class="form-control" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" placeholder="john@company.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp / Phone</label>
+            <input type="tel" name="phone" class="form-control" placeholder="+1 (555) 000-0000" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Business Type</label>
+            <select name="businessType" class="form-control" required>
+              <option value="" disabled selected>Select an option</option>
+              <option>Personal Brand / Creator</option>
+              <option>Coach / Consultant</option>
+              <option>Agency / SaaS</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Monthly Content Volume</label>
+            <select name="contentVolume" class="form-control" required>
+              <option value="" disabled selected>Select volume</option>
+              <option>10-20 shorts</option>
+              <option>30-50 shorts</option>
+              <option>60+ shorts</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Budget Range</label>
+            <select name="budget" class="form-control" id="budget-select" required>
+              <option value="" disabled selected>Select budget</option>
+              <option value="starter - $900 - $1,500/mo">$900 - $1,500/mo</option>
+              <option value="growth - $1,500 - $2,500/mo">$1,500 - $2,500/mo</option>
+              <option value="authority - $2,500+/mo">$2,500+/mo</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Request Editing</button>
+          <div id="formStatus"
+            style="margin-top: 1rem; display: none; padding: 1rem; border-radius: 8px; text-align: center; font-weight: 500;">
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div data-component="footer"></div>
+
+  <script src="js/animations.js"></script>
+  <script>
+    // Auto select plan if coming from pricing section
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const plan = urlParams.get('plan');
+      if (plan) {
+        const select = document.getElementById('budget-select');
+        if (select) select.value = plan;
+      }
+    });
+
+    // Handle form submission and send data to webhook (n8n / Google Apps Script)
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const form = e.target;
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      const statusDiv = document.getElementById('formStatus');
+      const submitBtn = form.querySelector('button[type="submit"]');
+
+      // URL de tu script de Google Sheets CRM
+      const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyUrzgjcYIOhveKRkJDNKnUwOowwYOWa7hA4qNRWBOuZFajgVRtGzJLnzv5dTNFCiVg4g/exec';
+
+      submitBtn.innerText = 'Sending...';
+      submitBtn.disabled = true;
+      statusDiv.style.display = 'none';
+
+      // Preparar los datos como URL Encoded, que es el formato nativo que mejor entiende Google Script
+      const dataEncoded = new URLSearchParams(formData).toString();
+
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors', // Evita el error CORS visual en la consola
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          },
+          body: dataEncoded
+        });
+
+        // Con 'no-cors' no podemos leer el response.ok, así que asumimos éxito si el fetch no lanzó una excepción de red
+        statusDiv.style.display = 'block';
+        statusDiv.style.backgroundColor = 'rgba(37, 211, 102, 0.1)';
+        statusDiv.style.color = '#25d366';
+        statusDiv.style.border = '1px solid rgba(37, 211, 102, 0.3)';
+        statusDiv.innerText = 'Message sent successfully! I will reach out soon.';
+        form.reset();
+      } catch (error) {
+        statusDiv.style.display = 'block';
+        statusDiv.style.backgroundColor = 'rgba(239, 68, 68, 0.1)';
+        statusDiv.style.color = '#ef4444';
+        statusDiv.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+        statusDiv.innerText = 'Oops! There was a problem submitting your form. Please try again.';
+        console.error('Error submitting form:', error);
+      } finally {
+        submitBtn.innerText = 'Request Editing';
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process - Premium Editing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .page-header { padding: 150px 0 80px; text-align: center; }
+    
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; width: 2px; background: rgba(255,255,255,0.1);
+      top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    }
+    .timeline-item {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 4rem; position: relative;
+    }
+    .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+    
+    .timeline-content {
+      width: 45%;
+      padding: 2rem;
+    }
+    .timeline-dot {
+      width: 20px; height: 20px; background: var(--accent-color);
+      border-radius: 50%; position: absolute; left: 50%; transform: translateX(-50%);
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+    
+    @media (max-width: 768px) {
+      .timeline::before { left: 30px; }
+      .timeline-dot { left: 30px; }
+      .timeline-item, .timeline-item:nth-child(even) { flex-direction: column; align-items: flex-end; }
+      .timeline-content { width: calc(100% - 70px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div data-component="navbar"></div>
+
+  <section class="page-header relative">
+    <div class="container reveal">
+      <h1 class="heading-lg mb-1">The <span class="text-accent">Process</span></h1>
+      <p class="text-lead">Frictionless workflow designed for busy creators.</p>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container">
+      <div class="timeline">
+        
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-card">
+            <h3 class="mb-1">1. Strategy & Onboarding</h3>
+            <p class="text-secondary">We hop on a quick call to align on your brand voice, target audience, and content goals. We establish a shared drive for footage.</p>
+          </div>
+          <div style="width: 45%;"></div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-card">
+            <h3 class="mb-1">2. Content Analysis</h3>
+            <p class="text-secondary">You drop raw footage. I analyze it for the strongest hooks and narrative structures, cutting all the fluff.</p>
+          </div>
+          <div style="width: 45%;"></div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-card">
+            <h3 class="mb-1">3. Deep Editing</h3>
+            <p class="text-secondary">The magic happens. Color grading, pacing, captions, b-roll, and SFX are applied to maximize viewer retention.</p>
+          </div>
+          <div style="width: 45%;"></div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-card">
+            <h3 class="mb-1">4. Review & Delivery</h3>
+            <p class="text-secondary">You receive the drafts via Frame.io for easy timestamped feedback. Once approved, you get the final 4K renders.</p>
+          </div>
+          <div style="width: 45%;"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div data-component="cta"></div>
+  <div data-component="footer"></div>
+
+  <script src="js/animations.js"></script>
+</body>
+</html>
